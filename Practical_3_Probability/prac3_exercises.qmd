@@ -1,0 +1,81 @@
+---
+title: "prac3_exercises"
+---
+```{r}
+library(tidyverse)
+library(gt)
+set.seed(42)
+```
+
+```{r}
+#printing the cube of each number between 1 and 20
+for(i in seq_len(20)) {
+  ci<-i^3
+  print(ci)
+}
+```
+```{r}
+#generate 5 random letter strings
+for(i in seq_len(5)) {
+  print(paste(sample(letters, 5, replace = TRUE), collapse=""))
+}
+```
+```{r}
+cubed_nums <- c()
+for(i in seq_len(20)) {
+  res<-i^3
+  cubed_nums<-c(cubed_nums,res)
+}
+
+print(cubed_nums)
+```
+```{r}
+species <- c("monkey", "shark", "turkey", "snowman")
+species_df <- tibble()
+
+for (spp in species) {
+  has_s <- startsWith(spp, "s")
+  current_row <- tibble(
+    Species = spp,
+    Starts_with_S = has_s
+  )
+  species_df <- species_df |> bind_rows(current_row)
+}
+gt(species_df)
+```
+```{r}
+breakfast<-c("eggs","bacon","sausages","toast")
+breakfast_df<-tibble()
+
+for(i in seq_len(10)) {
+   food=sample(breakfast, size=1)
+   n<-sample(1:5,1)
+   for(i in seq_len(n)){
+     current_row<-tibble(
+       Food=food,
+       Number=n
+     )
+     breakfast_df<-breakfast_df|>bind_rows(current_row)
+   }
+}
+gt(breakfast_df)
+
+```
+```{r}
+breakfast<-c("eggs","bacon","sausages","toast")
+breakfast_df<-tibble()
+
+for(i in seq_len(10)) {
+   food=sample(breakfast, size=1)
+   n<-sample(1:5,1)
+   current_row<-tibble(
+     Food=food,
+     Number=n
+     )
+   breakfast_df<-breakfast_df|>bind_rows(current_row)
+}
+gt(breakfast_df)
+```
+
+
+
